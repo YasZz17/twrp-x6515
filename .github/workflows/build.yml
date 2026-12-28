@@ -1,0 +1,44 @@
+name: Build TWRP X6515
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bebasin disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache
+          df -h
+      - name: Install bahan
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc bison build-essential ccache curl flex g++-multilib gcc-multilib git gnupg gperf imagemagick lib32ncurses5-dev lib32readline-dev lib32z1-dev liblz4-tool libncurses5 libncurses5-dev libsdl1.2-dev libssl-dev libxml2 libxml2-utils lzop pngcrush rsync schedtool squashfs-tools xsltproc zip zlib1g-dev python3
+          mkdir -p ~/bin
+          curl https://storage.googleapis.com/git-repo-downloads/repo > ~/bin/repo
+          chmod a+x ~/bin/repo
+      - name: Sync source TWRP
+        run: |
+          export PATH=~/bin:$PATH
+          mkdir twrp && cd twrp
+          git config --global user.email "a@a.com"
+          git config --global user.name "a"
+          repo init --depth=1 -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-12.1
+          repo sync -c -j$(nproc) --force-sync --no-clone-bundle --no-tags
+      - name: Masukin device tree
+        run: |
+          mkdir -p twrp/device/infinix/X6515
+          cp -r .github Android.bp Android.mk AndroidProducts.mk BoardConfig.mk device.mk twrp_X6515.mk vendorsetup.sh system.prop prebuilt recovery twrp/device/infinix/X6515/ 2>/dev/null || true
+          ls twrp/device/infinix/X6515
+      - name: Build
+        run: |
+          cd twrp
+          export ALLOW_MISSING_DEPENDENCIES=true
+          . build/envsetup.sh
+          lunch twrp_X6515-eng
+          mka bootimage -j$(nproc)
+          ls -lh out/target/product/X6515/boot.img
+          cp out/target/product/X6515/boot.img $GITHUB_WORKSPACE/twrp-X6515-boot.img
+      - uses: actions/upload-artifact@v4
+        with:
+          name: twrp-X6515
+          path: twrp-X6515-boot.img
