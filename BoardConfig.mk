@@ -86,9 +86,6 @@ BOARD_SUPER_PARTITION_GROUPS := infinix_dynamic_partitions
 BOARD_INFINIX_DYNAMIC_PARTITIONS_PARTITION_LIST := system system_ext vendor product
 BOARD_INFINIX_DYNAMIC_PARTITIONS_SIZE := 9122611200 # TODO: Fix hardcoded value
 
-LZMA_RAMDISK_TARGETS := boot,recovery        # LZMA usually better compression than gzip/xz
-# or (if LZMA not available / errors)
-BOARD_RAMDISK_USE_LZ4 := true                # faster, sometimes smaller on MTK
 
 # Modern Clang-friendly size optimizations (add these)
 TARGET_CFLAGS_OPTIMIZATIONS := -Oz -ffunction-sections -fdata-sections
@@ -103,7 +100,7 @@ TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
 
 # Security patch level
-VENDOR_SECURITY_PATCH := 2021-08-01
+VENDOR_SECURITY_PATCH := 2024-12-05
 
 # Verified Boot
 BOARD_AVB_ENABLE := false
@@ -115,9 +112,9 @@ BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
 # TARGET_COPY_OUT_SYSTEM_EXT = system_ext
 
 # Hack: prevent anti rollback
-PLATFORM_SECURITY_PATCH := 2099-12-31
-VENDOR_SECURITY_PATCH := 2099-12-31
-PLATFORM_VERSION := 99.87.36
+PLATFORM_SECURITY_PATCH := 2024-12-05
+VENDOR_SECURITY_PATCH := 2024-12-05
+PLATFORM_VERSION := 12
 PLATFORM_VERSION_LAST_STABLE := $(PLATFORM_VERSION)
 
 # Crypto
@@ -153,7 +150,6 @@ TARGET_USES_MKE2FS := true
 
 # Excludes
 TW_EXCLUDE_TWRPAPP := true
-TW_EXCLUDE_DEFAULT_USB_INIT := true
 TW_EXCLUDE_APEX := true
 TW_EXCLUDE_SUPERSU := true
 TW_EXCLUDE_MTP := true
@@ -170,3 +166,4 @@ TW_NO_SCREEN_BLANK := true                   # sometimes helps slightly
 # Debug
 TWRP_INCLUDE_LOGCAT := true
 TARGET_USES_LOGD := true
+BOARD_MKBOOTIMG_ARGS += --dtb_offset 0x07808000
