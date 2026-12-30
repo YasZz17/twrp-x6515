@@ -171,3 +171,7 @@ BOARD_MKBOOTIMG_ARGS += --dtb_offset 0x07808000
 # recovery butuh libresetprop.so di ramdisk
 TARGET_RECOVERY_DEVICE_MODULES += libresetprop
 RECOVERY_LIBRARY_SOURCE_FILES += $(TARGET_OUT_SHARED_LIBRARIES)/libresetprop.so
+
+# recovery butuh libresetprop.so di ramdisk
+TARGET_RECOVERY_DEVICE_MODULES += libresetprop
+RECOVERY_LIBRARY_SOURCE_FILES += $(TARGET_OUT_SHARED_LIBRARIES)/libresetprop.so
